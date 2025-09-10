@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sh_pos_product_toppings.InfoPopup" owl="1">
+        <Dialog title="props.title || 'Select Toppings'" contentClass="'combo-configurator-popup'">
+            <div class="d-flex flex-column m-3 mb-4">
+                <h3 class="me-auto mb-3">Available Toppings</h3>
+                <div class="product-list d-grid gap-2">
+                    <div t-foreach="state.toppings" t-as="topping" t-key="topping.id" class="m-2">
+                        <input type="checkbox"
+                               t-attf-id="topping-{{topping.id}}"
+                               t-att-checked="state.selectedToppings.includes(topping)"
+                               t-on-change="toggleTopping"
+                               /> 
+
+                        <label t-attf-for="topping-{{topping.id}}" class="combo-item h-100 w-100 rounded cursor-pointer transition-base">
+                            <ProductCard name="topping.display_name"
+                                         class="'flex-column h-100 border'"
+                                         productId="topping.id"
+                                         product="topping"
+                                         imageUrl="topping.getImageUrl?.()"
+                                         comboExtraPrice=" + topping.lst_price +' SR'"/>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 justify-content-start gap-2">
+                    <button class="confirm btn btn-lg btn-primary"
+                            t-att-disabled="state.selectedToppings.length === 0"
+                            t-on-click="confirm">
+                        Add Toppings
+                    </button>
+                    <div class="ms-auto">
+                        <t t-if="state.selectedToppings.length === 0">
+                            Select at least one topping
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>
+
+   <!-- t-on-change="() => toggleTopping(topping)" -->
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="sh_pos_product_toppings.InfoPopup">
+        <Dialog title.translate="Additional Information">
+            <div class="mb-3">
+                <label for="pe_refund_reason" class="form-label">Welcome:</label>
+            </div>
+            <div class="modal-body custom-form-view">
+               <form>
+                   <div class="col d-flex justify-content-between align-items-center p-3">
+                        <label class="form-label label" for="customer">Customer</label>
+                        <input t-model="state.customer" class="w-75 form-control" name="customer"/>
+                    </div>
+                   <div class="col d-flex justify-content-between align-items-center p-3">
+                        <label class="form-label label" for="customer">Notes</label>
+                        <input t-model="state.notes" type="text" class="w-75 form-control" name="notes"/>
+                    </div>
+                </form>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o-default-button" t-on-click="confirm">Ok</button>
+            </t>
+        </Dialog>
+    </t>
+</templates> -->

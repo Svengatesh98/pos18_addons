@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="sh_pos_product_toppings.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div/OrderlineNoteButton" position="after">
+
+            <button class="btn btn-secondary btn-lg py-5" t-on-click="() => this.onClickPopup()">
+
+                <i class="fa fa-pencil-square me-1" role="img" aria-label="Custom Alert" title="Custom Alert"/>
+Custom PopUp
+         
+            </button>
+
+        </xpath>
+        <xpath expr="//button[@t-on-click='props.onClickMore']" position="before">
+            <button class="btn btn-light btn-lg flex-shrink-0 ms-auto" t-on-click="() => this.onClickPopup()">
+                 Toppings          
+            </button>
+        </xpath>
+
+    </t>
+</templates>
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="sh_pos_product_toppings.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension" owl="1">
+
+
+
+
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div/OrderlineNoteButton" position="after">
+            <button class="btn btn-secondary btn-lg py-5" t-on-click="() => this.onClickPopupSingleField()">
+                <i class="fa fa-pencil-square me-1" role="img" aria-label="Custom Alert" title="Custom Alert"/>
+                   Toppings
+            </button>
+        </xpath>
+
+
+        Insert Employee Discount button before "Actions" button
+<xpath expr="//button[@t-on-click='props.onClickMore']" position="before">
+    <button class="btn btn-light btn-lg flex-shrink-0 ms-auto" t-on-click="() => this.onClickPopupSingleField()">
+                 Toppings          
+    </button>
+</xpath>
+
+
+
+</t>
+</templates> -->
